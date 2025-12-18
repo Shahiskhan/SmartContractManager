@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{ :: #abContent }, ~{ :: title} , ~{ :: script})}">
+
+<head>
+  <title>Add Contact | Smart Contact Manager</title>
+</head>
+
+<body>
+
+  <div id="abContent" class="animate-fade-in">
+
+    <!-- Sidebar -->
+    <div th:if="${logedinuser}">
+      <div th:replace="~{user/sidebar::Sidebar}"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="sm:pl-64 pt-20 min-h-screen p-6">
+
+      <!-- Page Header -->
+      <div class="mb-8">
+        <h1 class="text-4xl font-bold mb-2">
+          Add New <span class="gradient-text">Contact</span>
+        </h1>
+        <p class="text-gray-400">Store your contact information securely in the cloud</p>
+      </div>
+
+      <!-- Form Container -->
+      <div class="max-w-4xl mx-auto">
+
+        <div class="card-glass border-t-4 border-green-500">
+
+          <!-- Messages -->
+          <div th:replace="~{message :: messagebox}"></div>
+
+          <!-- Form -->
+          <form th:action="${'/user/contacts/add'}" method="post" data-th-object="${contactForm}"
+            enctype="multipart/form-data" novalidate class="space-y-6">
+
+            <!-- Contact Image Upload -->
+            <div class="text-center mb-8">
+              <div class="relative inline-block">
+                <img class="w-32 h-32 rounded-full shadow-lg mx-auto object-cover border-4 border-gray-700"
+                  id="image_privew" src="https://via.placeholder.com/150/1a1a1a/00f5ff?text=Upload"
+                  alt="Contact Preview" />
+                <label for="image_file_input"
+                  class="absolute bottom-0 right-0 w-10 h-10 bg-gradient-to-r from-green-500 to-teal-600 rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform duration-300 shadow-lg shadow-green-500/50">
+                  <i class="fa-solid fa-camera text-white"></i>
+                </label>
+              </div>
+              <input class="hidden" id="image_file_input" data-th-field="*{contactimage}" type="file"
+                accept="image/*" />
+              <p class="text-sm text-gray-400 mt-3">Click the camera icon to upload contact photo</p>
+            </div>
+
+            <!-- Basic Information -->
+            <div>
+              <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-user text-cyan-400"></i>
+                Basic Information
+              </h3>
+
+              <div class="grid md:grid-cols-2 gap-6">
+
+                <!-- Contact Name -->
+                <div class="input-group">
+                  <label for="name" class="input-label">
+                    <i class="fa-solid fa-user mr-2 text-cyan-400"></i>Contact Name *
+                  </label>
+                  <input data-th-field="*{name}" type="text" id="name" class="input-field" placeholder="John Doe"
+                    required />
+                  <p class="text-red-400 text-sm mt-1 flex items-center gap-1" data-th-if="${#fields.hasErrors('name')}"
+                    data-th-errors="*{name}">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                  </p>
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                  <label for="email" class="input-label">
+                    <i class="fa-solid fa-envelope mr-2 text-cyan-400"></i>Email Address *
+                  </label>
+                  <input data-th-field="*{email}" type="email" id="email" class="input-field"
+                    placeholder="john@example.com" required />
+                  <p class="text-red-400 text-sm mt-1 flex items-center gap-1"
+                    data-th-if="${#fields.hasErrors('email')}" data-th-errors="*{email}">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                  </p>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="input-group">
+                  <label for="phoneNumber" class="input-label">
+                    <i class="fa-solid fa-phone mr-2 text-cyan-400"></i>Phone Number *
+                  </label>
+                  <input data-th-field="*{phoneNumber}" type="text" id="phoneNumber" class="input-field"
+                    placeholder="+1 (234) 567-890" required />
+                  <p class="text-red-400 text-sm mt-1 flex items-center gap-1"
+                    data-th-if="${#fields.hasErrors('phoneNumber')}" data-th-errors="*{phoneNumber}">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                  </p>
+                </div>
+
+                <!-- Address -->
+                <div class="input-group">
+                  <label for="address" class="input-label">
+                    <i class="fa-solid fa-location-dot mr-2 text-cyan-400"></i>Address
+                  </label>
+                  <input data-th-field="*{address}" type="text" id="address" class="input-field"
+                    placeholder="123 Main Street, City" />
+                  <p class="text-red-400 text-sm mt-1 flex items-center gap-1"
+                    data-th-if="${#fields.hasErrors('address')}" data-th-errors="*{address}">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                  </p>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="input-group">
+              <label for="description" class="input-label">
+                <i class="fa-solid fa-align-left mr-2 text-purple-400"></i>Description
+              </label>
+              <textarea data-th-field="*{description}" rows="4" id="description" class="input-field resize-none"
+                placeholder="Add notes or description about this contact..."></textarea>
+            </div>
+
+            <!-- Social Links -->
+            <div>
+              <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-share-nodes text-purple-400"></i>
+                Social Links
+              </h3>
+
+              <div class="grid md:grid-cols-2 gap-6">
+
+                <!-- Website Link -->
+                <div class="input-group">
+                  <label for="websiteLink" class="input-label">
+                    <i class="fa-solid fa-globe mr-2 text-purple-400"></i>Website
+                  </label>
+                  <input data-th-field="*{websiteLink}" type="url" id="websiteLink" class="input-field"
+                    placeholder="https://example.com" />
+                </div>
+
+                <!-- LinkedIn Link -->
+                <div class="input-group">
+                  <label for="linkedInLink" class="input-label">
+                    <i class="fa-brands fa-linkedin mr-2 text-purple-400"></i>LinkedIn
+                  </label>
+                  <input data-th-field="*{linkedInLink}" type="url" id="linkedInLink" class="input-field"
+                    placeholder="https://linkedin.com/in/username" />
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Favorite Checkbox -->
+            <div class="flex items-center gap-3 p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+              <input data-th-field="*{favurite}" type="checkbox" id="favurite"
+                class="w-5 h-5 rounded border-gray-600 bg-gray-800 text-pink-500 focus:ring-pink-500 focus:ring-offset-gray-900" />
+              <label for="favurite" class="flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-star text-pink-400"></i>
+                <span class="font-semibold">Mark as Favorite Contact</span>
+              </label>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="flex gap-4 pt-6 border-t border-gray-700">
+              <button type="submit"
+                class="flex-1 btn-primary py-4 rounded-lg font-semibold flex items-center justify-center gap-2"
+                style="background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Add Contact</span>
+              </button>
+              <button type="reset"
+                class="px-8 py-4 bg-gray-800 rounded-lg font-semibold hover:bg-gray-700 border border-gray-700 hover:border-gray-600 transition-all duration-300">
+                <i class="fa-solid fa-rotate-right mr-2"></i>
+                Reset
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+
+        <!-- Help Card -->
+        <div class="card-glass mt-6 border-l-4 border-blue-500">
+          <div class="flex items-start gap-4">
+            <div
+              class="w-12 h-12 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-500/50">
+              <i class="fa-solid fa-circle-info text-xl text-white"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold mb-2">💡 Quick Tips</h3>
+              <ul class="text-sm text-gray-400 space-y-1">
+                <li>• All fields marked with * are required</li>
+                <li>• Upload a photo to easily identify your contacts</li>
+                <li>• Add social links to stay connected across platforms</li>
+                <li>• Mark important contacts as favorites for quick access</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script data-th-src="@{'/js/admin.js'}"></script>
+  <script>
+    console.log("add contact page loaded");
+  </script>
+
+</body>
+
+</html>

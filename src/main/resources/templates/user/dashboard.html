@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{ :: #abContent }, ~{ :: title} , ~{ :: script})}">
+
+<head>
+  <title th:text="${logedinuser.name} + ' | Dashboard'">Dashboard | Smart Contact Manager</title>
+</head>
+
+<body>
+
+  <div id="abContent" class="animate-fade-in">
+
+    <!-- Sidebar -->
+    <div th:if="${logedinuser}">
+      <div th:replace="~{user/sidebar::Sidebar}"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="sm:pl-64 pt-20 min-h-screen p-6">
+
+      <!-- Welcome Section -->
+      <div class="mb-8">
+        <div class="card-glass p-8 border-l-4 border-cyan-500">
+          <div class="flex items-center gap-4">
+            <div
+              class="w-16 h-16 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/50 text-2xl font-bold">
+              <span th:text="${#strings.substring(logedinuser.name, 0, 1)}">U</span>
+            </div>
+            <div>
+              <h1 class="text-3xl font-bold mb-2">
+                Welcome back, <span class="gradient-text" th:text="${logedinuser.name}">User</span>! 👋
+              </h1>
+              <p class="text-gray-400">Here's what's happening with your contacts today.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+        <!-- Total Contacts -->
+        <div class="card group hover:border-cyan-500 transition-all duration-300">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/50 group-hover:scale-110 transition-transform duration-300">
+              <i class="fa-solid fa-users text-xl text-white"></i>
+            </div>
+            <span class="text-xs font-semibold text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded">+12%</span>
+          </div>
+          <h3 class="text-gray-400 text-sm mb-1">Total Contacts</h3>
+          <p class="text-3xl font-bold gradient-text">1,234</p>
+        </div>
+
+        <!-- New This Month -->
+        <div class="card group hover:border-purple-500 transition-all duration-300">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 rounded-lg bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center shadow-lg shadow-purple-500/50 group-hover:scale-110 transition-transform duration-300">
+              <i class="fa-solid fa-user-plus text-xl text-white"></i>
+            </div>
+            <span class="text-xs font-semibold text-purple-400 bg-purple-500/10 px-2 py-1 rounded">+8%</span>
+          </div>
+          <h3 class="text-gray-400 text-sm mb-1">New This Month</h3>
+          <p class="text-3xl font-bold text-purple-400">156</p>
+        </div>
+
+        <!-- Favorites -->
+        <div class="card group hover:border-pink-500 transition-all duration-300">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 rounded-lg bg-gradient-to-r from-pink-500 to-orange-600 flex items-center justify-center shadow-lg shadow-pink-500/50 group-hover:scale-110 transition-transform duration-300">
+              <i class="fa-solid fa-star text-xl text-white"></i>
+            </div>
+            <span class="text-xs font-semibold text-pink-400 bg-pink-500/10 px-2 py-1 rounded">Top</span>
+          </div>
+          <h3 class="text-gray-400 text-sm mb-1">Favorites</h3>
+          <p class="text-3xl font-bold text-pink-400">89</p>
+        </div>
+
+        <!-- Groups -->
+        <div class="card group hover:border-green-500 transition-all duration-300">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 rounded-lg bg-gradient-to-r from-green-500 to-teal-600 flex items-center justify-center shadow-lg shadow-green-500/50 group-hover:scale-110 transition-transform duration-300">
+              <i class="fa-solid fa-layer-group text-xl text-white"></i>
+            </div>
+            <span class="text-xs font-semibold text-green-400 bg-green-500/10 px-2 py-1 rounded">Active</span>
+          </div>
+          <h3 class="text-gray-400 text-sm mb-1">Groups</h3>
+          <p class="text-3xl font-bold text-green-400">24</p>
+        </div>
+
+      </div>
+
+      <!-- Quick Actions & Recent Activity -->
+      <div class="grid lg:grid-cols-2 gap-6 mb-8">
+
+        <!-- Quick Actions -->
+        <div class="card-glass">
+          <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-cyan-400"></i>
+            Quick Actions
+          </h2>
+
+          <div class="grid grid-cols-2 gap-4">
+
+            <a th:href="@{'/user/contacts/add'}"
+              class="p-4 bg-gray-800 rounded-lg hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 transition-all duration-300 group text-center">
+              <i class="fa-solid fa-user-plus text-3xl mb-2 text-cyan-400 group-hover:text-white transition-colors"></i>
+              <p class="font-semibold text-sm">Add Contact</p>
+            </a>
+
+            <a href="#"
+              class="p-4 bg-gray-800 rounded-lg hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-600 transition-all duration-300 group text-center">
+              <i
+                class="fa-solid fa-file-import text-3xl mb-2 text-purple-400 group-hover:text-white transition-colors"></i>
+              <p class="font-semibold text-sm">Import Contacts</p>
+            </a>
+
+            <a href="#"
+              class="p-4 bg-gray-800 rounded-lg hover:bg-gradient-to-r hover:from-pink-500 hover:to-orange-600 transition-all duration-300 group text-center">
+              <i
+                class="fa-solid fa-magnifying-glass text-3xl mb-2 text-pink-400 group-hover:text-white transition-colors"></i>
+              <p class="font-semibold text-sm">Search</p>
+            </a>
+
+            <a href="#"
+              class="p-4 bg-gray-800 rounded-lg hover:bg-gradient-to-r hover:from-green-500 hover:to-teal-600 transition-all duration-300 group text-center">
+              <i
+                class="fa-solid fa-chart-line text-3xl mb-2 text-green-400 group-hover:text-white transition-colors"></i>
+              <p class="font-semibold text-sm">Analytics</p>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card-glass">
+          <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-purple-400"></i>
+            Recent Activity
+          </h2>
+
+          <div class="space-y-4">
+
+            <div class="flex items-center gap-4 p-3 bg-gray-800/50 rounded-lg">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-user-plus text-white"></i>
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold text-sm">Added new contact</p>
+                <p class="text-xs text-gray-400">John Doe • 2 hours ago</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-3 bg-gray-800/50 rounded-lg">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-pen text-white"></i>
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold text-sm">Updated contact info</p>
+                <p class="text-xs text-gray-400">Jane Smith • 5 hours ago</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-3 bg-gray-800/50 rounded-lg">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-orange-600 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-star text-white"></i>
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold text-sm">Marked as favorite</p>
+                <p class="text-xs text-gray-400">Mike Johnson • 1 day ago</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-3 bg-gray-800/50 rounded-lg">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-r from-green-500 to-teal-600 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-file-import text-white"></i>
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold text-sm">Imported 50 contacts</p>
+                <p class="text-xs text-gray-400">CSV Import • 2 days ago</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tips Section -->
+      <div class="card-glass border-l-4 border-blue-500">
+        <div class="flex items-start gap-4">
+          <div
+            class="w-12 h-12 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-500/50">
+            <i class="fa-solid fa-lightbulb text-xl text-white"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">💡 Pro Tip</h3>
+            <p class="text-gray-400">
+              Use tags to organize your contacts better! You can create custom tags like "Client", "Friend", "Family" to
+              quickly filter and find contacts.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    console.log("dashboard page loaded");
+  </script>
+
+</body>
+
+</html>

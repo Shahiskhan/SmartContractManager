@@ -1,0 +1,12 @@
+<div th:if="${session.message}" th:fragment="messagebox" th:object="${session.message}"
+  data-th-classappend=" *{'alert alert-' + type}" class="mb-4 animate-fade-in" role="alert">
+  <i th:classappend="*{type == 'success' ? 'fa-circle-check' : (type == 'error' ? 'fa-circle-exclamation' : 'fa-circle-info')}"
+    class="fa-solid flex-shrink-0"></i>
+  <div>
+    <span class="font-semibold"
+      th:text="*{type == 'success' ? 'Success!' : (type == 'error' ? 'Error!' : 'Info!')}">Alert!</span>
+    <span th:text="*{content}"></span>
+  </div>
+
+  <th:block th:text="${@sessionHelper.removeMessage()}"></th:block>
+</div>

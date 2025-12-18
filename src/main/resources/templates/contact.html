@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{ :: #abContent }, ~{ :: title} , ~{ :: script})}">
+
+<head>
+  <title>Contact Us | Smart Contact Manager</title>
+</head>
+
+<body>
+  <div id="abContent" class="pt-20 animate-fade-in">
+
+    <!-- Contact Hero -->
+    <section class="relative py-24 px-6 overflow-hidden">
+      <div class="absolute inset-0">
+        <div class="absolute w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl top-0 right-0 animate-pulse"></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto relative z-10 text-center">
+        <span
+          class="px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full text-cyan-400 text-sm font-semibold inline-block mb-6">
+          <i class="fa-solid fa-envelope mr-2"></i>Get In Touch
+        </span>
+
+        <h1 class="text-6xl md:text-7xl font-black mb-6">
+          We'd Love to<br />
+          <span class="gradient-text">Hear From You</span>
+        </h1>
+
+        <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+          Have questions? Need support? Want to share feedback? Our team is here to help you succeed.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="py-16 px-6">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="grid lg:grid-cols-2 gap-12">
+
+          <!-- Contact Info -->
+          <div>
+            <h2 class="text-4xl font-bold mb-8">
+              Contact <span class="gradient-text">Information</span>
+            </h2>
+
+            <div class="space-y-6 mb-12">
+
+              <div
+                class="card-glass p-6 flex items-start gap-4 group hover:border-cyan-500 transition-all duration-300">
+                <div
+                  class="w-12 h-12 flex-shrink-0 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/50">
+                  <i class="fa-solid fa-envelope text-xl text-white"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold mb-1">Email Us</h3>
+                  <p class="text-gray-400 text-sm mb-2">Send us an email anytime</p>
+                  <a href="mailto:support@smartcm.com" class="text-cyan-400 hover:text-cyan-300 transition-colors">
+                    support@smartcm.com
+                  </a>
+                </div>
+              </div>
+
+              <div
+                class="card-glass p-6 flex items-start gap-4 group hover:border-purple-500 transition-all duration-300">
+                <div
+                  class="w-12 h-12 flex-shrink-0 rounded-lg bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center shadow-lg shadow-purple-500/50">
+                  <i class="fa-solid fa-phone text-xl text-white"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold mb-1">Call Us</h3>
+                  <p class="text-gray-400 text-sm mb-2">Mon-Fri from 8am to 6pm</p>
+                  <a href="tel:+1234567890" class="text-purple-400 hover:text-purple-300 transition-colors">
+                    +1 (234) 567-890
+                  </a>
+                </div>
+              </div>
+
+              <div
+                class="card-glass p-6 flex items-start gap-4 group hover:border-pink-500 transition-all duration-300">
+                <div
+                  class="w-12 h-12 flex-shrink-0 rounded-lg bg-gradient-to-r from-pink-500 to-orange-600 flex items-center justify-center shadow-lg shadow-pink-500/50">
+                  <i class="fa-solid fa-location-dot text-xl text-white"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold mb-1">Visit Us</h3>
+                  <p class="text-gray-400 text-sm mb-2">Come say hello at our office</p>
+                  <p class="text-pink-400">
+                    123 Business Street<br />
+                    Tech City, TC 12345
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="card-glass p-6 flex items-start gap-4 group hover:border-green-500 transition-all duration-300">
+                <div
+                  class="w-12 h-12 flex-shrink-0 rounded-lg bg-gradient-to-r from-green-500 to-teal-600 flex items-center justify-center shadow-lg shadow-green-500/50">
+                  <i class="fa-solid fa-clock text-xl text-white"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold mb-1">Working Hours</h3>
+                  <p class="text-gray-400 text-sm mb-2">Our support team is available</p>
+                  <p class="text-green-400">
+                    Monday - Friday: 8am - 6pm<br />
+                    Saturday: 9am - 4pm<br />
+                    Sunday: Closed
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Social Links -->
+            <div>
+              <h3 class="font-bold mb-4">Follow Us</h3>
+              <div class="flex gap-4">
+                <a href="#"
+                  class="w-12 h-12 rounded-lg bg-gray-800 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/50">
+                  <i class="fa-brands fa-twitter text-xl"></i>
+                </a>
+                <a href="#"
+                  class="w-12 h-12 rounded-lg bg-gray-800 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-600 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/50">
+                  <i class="fa-brands fa-facebook text-xl"></i>
+                </a>
+                <a href="#"
+                  class="w-12 h-12 rounded-lg bg-gray-800 hover:bg-gradient-to-r hover:from-pink-500 hover:to-orange-600 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:shadow-pink-500/50">
+                  <i class="fa-brands fa-linkedin text-xl"></i>
+                </a>
+                <a href="#"
+                  class="w-12 h-12 rounded-lg bg-gray-800 hover:bg-gradient-to-r hover:from-green-500 hover:to-teal-600 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50">
+                  <i class="fa-brands fa-github text-xl"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Contact Form -->
+          <div class="card-glass p-8">
+            <h2 class="text-3xl font-bold mb-6">
+              Send Us a <span class="gradient-text">Message</span>
+            </h2>
+
+            <form class="space-y-6">
+
+              <!-- Name -->
+              <div class="input-group">
+                <label class="input-label">
+                  <i class="fa-solid fa-user mr-2 text-cyan-400"></i>Your Name
+                </label>
+                <input type="text" class="input-field" placeholder="John Doe" required />
+              </div>
+
+              <!-- Email -->
+              <div class="input-group">
+                <label class="input-label">
+                  <i class="fa-solid fa-envelope mr-2 text-cyan-400"></i>Email Address
+                </label>
+                <input type="email" class="input-field" placeholder="john@example.com" required />
+              </div>
+
+              <!-- Phone -->
+              <div class="input-group">
+                <label class="input-label">
+                  <i class="fa-solid fa-phone mr-2 text-cyan-400"></i>Phone Number
+                </label>
+                <input type="tel" class="input-field" placeholder="+1 (234) 567-890" />
+              </div>
+
+              <!-- Subject -->
+              <div class="input-group">
+                <label class="input-label">
+                  <i class="fa-solid fa-tag mr-2 text-cyan-400"></i>Subject
+                </label>
+                <input type="text" class="input-field" placeholder="How can we help?" required />
+              </div>
+
+              <!-- Message -->
+              <div class="input-group">
+                <label class="input-label">
+                  <i class="fa-solid fa-message mr-2 text-cyan-400"></i>Message
+                </label>
+                <textarea class="input-field resize-none" rows="5" placeholder="Tell us more about your inquiry..."
+                  required></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit"
+                class="btn-primary w-full py-4 text-lg font-bold rounded-xl flex items-center justify-center gap-3 group">
+                <span>Send Message</span>
+                <i class="fa-solid fa-paper-plane group-hover:translate-x-1 transition-transform"></i>
+              </button>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 px-6 bg-gradient-to-b from-transparent to-gray-900/50">
+      <div class="max-w-4xl mx-auto">
+
+        <div class="text-center mb-16">
+          <h2 class="text-5xl font-bold mb-4">
+            Frequently Asked <span class="gradient-text">Questions</span>
+          </h2>
+          <p class="text-xl text-gray-400">
+            Quick answers to common questions
+          </p>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="card">
+            <h3 class="font-bold mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-circle-question text-cyan-400"></i>
+              How do I get started?
+            </h3>
+            <p class="text-gray-400 text-sm">
+              Simply sign up for a free account, and you can start adding contacts immediately. No credit card required
+              for the trial period.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="font-bold mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-circle-question text-purple-400"></i>
+              Is my data secure?
+            </h3>
+            <p class="text-gray-400 text-sm">
+              Yes! We use bank-level 256-bit encryption and follow industry best practices to keep your data safe and
+              secure.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="font-bold mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-circle-question text-pink-400"></i>
+              Can I import my existing contacts?
+            </h3>
+            <p class="text-gray-400 text-sm">
+              Absolutely! We support CSV, vCard, and can import from most popular contact management systems.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="font-bold mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-circle-question text-green-400"></i>
+              What kind of support do you offer?
+            </h3>
+            <p class="text-gray-400 text-sm">
+              We offer 24/7 email support, live chat during business hours, and comprehensive documentation to help you
+              succeed.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    console.log("contact page loaded");
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{ :: #abContent }, ~{ :: title} , ~{ :: script})}">
+
+<head>
+  <title>Login | Smart Contact Manager</title>
+</head>
+
+<body>
+  <div id="abContent" class="pt-20 pb-12 animate-fade-in">
+
+    <div class="min-h-screen flex items-center justify-center px-6">
+
+      <div class="w-full max-w-md">
+
+        <div class="card-glass p-8 border-t-4 border-cyan-500">
+
+          <!-- Header -->
+          <div class="text-center mb-8">
+            <div
+              class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/50">
+              <i class="fa-solid fa-right-to-bracket text-2xl text-white"></i>
+            </div>
+            <h1 class="text-3xl font-bold mb-2">
+              Welcome <span class="gradient-text">Back</span>
+            </h1>
+            <p class="text-gray-400 text-sm">Sign in to manage your contacts in the cloud</p>
+          </div>
+
+          <!-- Messages -->
+          <div th:replace="~{message :: messagebox}"></div>
+
+          <div class="alert alert-error mb-4" th:if="${param.error}">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>Invalid username or password</span>
+          </div>
+
+          <div class="alert alert-success mb-4" th:if="${param.logout}">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>You have been logged out successfully</span>
+          </div>
+
+          <!-- Login Form -->
+          <form th:action="@{'/authinticate'}" method="post" class="space-y-6">
+
+            <!-- Email Field -->
+            <div class="input-group">
+              <label for="email" class="input-label">
+                <i class="fa-solid fa-envelope mr-2 text-cyan-400"></i>Email Address
+              </label>
+              <input type="email" id="email" name="email" class="input-field" placeholder="Enter your email" required />
+            </div>
+
+            <!-- Password Field -->
+            <div class="input-group">
+              <label for="password" class="input-label">
+                <i class="fa-solid fa-lock mr-2 text-cyan-400"></i>Password
+              </label>
+              <input type="password" name="password" id="password" class="input-field" placeholder="Enter your password"
+                required />
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between text-sm">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox"
+                  class="w-4 h-4 rounded border-gray-600 bg-gray-800 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-gray-900">
+                <span class="text-gray-400">Remember me</span>
+              </label>
+              <a href="#" class="text-cyan-400 hover:text-cyan-300 transition-colors">
+                Forgot password?
+              </a>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="flex gap-3">
+              <button type="submit"
+                class="flex-1 btn-primary py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>Login</span>
+              </button>
+              <button type="reset"
+                class="px-6 py-3 bg-gray-800 rounded-lg font-semibold hover:bg-gray-700 border border-gray-700 hover:border-gray-600 transition-all duration-300">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Divider -->
+          <div class="relative my-8">
+            <div class="absolute inset-0 flex items-center">
+              <div class="w-full border-t border-gray-700"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+              <span class="px-4 bg-gray-900 text-gray-400">Or continue with</span>
+            </div>
+          </div>
+
+          <!-- Social Login Buttons -->
+          <div class="space-y-3">
+
+            <!-- Google Login -->
+            <a th:href="@{'/oauth2/authorization/google'}"
+              class="login-with-google-btn w-full font-semibold rounded-lg text-center py-3 flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform">
+              Sign in with Google
+            </a>
+
+            <!-- GitHub Login -->
+            <a th:href="@{'/oauth2/authorization/github'}"
+              class="w-full py-3 px-4 flex justify-center items-center gap-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 text-white transition-all duration-300 text-center font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-gray-900 rounded-lg hover:scale-[1.02]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                viewBox="0 0 1792 1792">
+                <path
+                  d="M896 128q209 0 385.5 103t279.5 279.5 103 385.5q0 251-146.5 451.5t-378.5 277.5q-27 5-40-7t-13-30q0-3 .5-76.5t.5-134.5q0-97-52-142 57-6 102.5-18t94-39 81-66.5 53-105 20.5-150.5q0-119-79-206 37-91-8-204-28-9-81 11t-92 44l-38 24q-93-26-192-26t-192 26q-16-11-42.5-27t-83.5-38.5-85-13.5q-45 113-8 204-79 87-79 206 0 85 20.5 150t52.5 105 80.5 67 94 39 102.5 18q-39 36-49 103-21 10-45 15t-57 5-65.5-21.5-55.5-62.5q-19-32-48.5-52t-49.5-24l-20-3q-21 0-29 4.5t-5 11.5 9 14 13 12l7 5q22 10 43.5 38t31.5 51l10 23q13 38 44 61.5t67 30 69.5 7 55.5-3.5l23-4q0 38 .5 88.5t.5 54.5q0 18-13 30t-40 7q-232-77-378.5-277.5t-146.5-451.5q0-209 103-385.5t279.5-279.5 385.5-103zm-477 1103q3-7-7-12-10-3-13 2-3 7 7 12 9 6 13-2zm31 34q7-5-2-16-10-9-16-3-7 5 2 16 10 10 16 3zm30 45q9-7 0-19-8-13-17-6-9 5 0 18t17 7zm42 42q8-8-4-19-12-12-20-3-9 8 4 19 12 12 20 3zm57 25q3-11-13-16-15-4-19 7t13 15q15 6 19-6zm63 5q0-13-17-11-16 0-16 11 0 13 17 11 16 0 16-11zm58-10q-2-11-18-9-16 3-14 15t18 8 14-14z">
+                </path>
+              </svg>
+              Sign in with GitHub
+            </a>
+
+            <!-- Facebook Login -->
+            <a th:href="@{'/oauth2/authorization/facebook'}"
+              class="loginBtn--facebook loginBtn w-full rounded-lg py-3 flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform">
+              Sign in with Facebook
+            </a>
+
+          </div>
+
+          <!-- Sign Up Link -->
+          <div class="mt-8 text-center text-sm">
+            <span class="text-gray-400">Don't have an account?</span>
+            <a th:href="@{'/register'}" class="text-cyan-400 hover:text-cyan-300 font-semibold ml-1 transition-colors">
+              Sign up for free
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    console.log("login page loaded");
+  </script>
+
+</body>
+
+</html>

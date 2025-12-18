@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{ :: #abContent }, ~{ :: title} , ~{ :: script})}">
+
+<head>
+  <title th:text="${logedinuser.name} + ' | Profile'">Profile | Smart Contact Manager</title>
+</head>
+
+<body>
+
+  <div id="abContent" class="animate-fade-in">
+
+    <!-- Sidebar -->
+    <div th:if="${logedinuser}">
+      <div th:replace="~{user/sidebar::Sidebar}"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="sm:pl-64 pt-20 min-h-screen p-6">
+
+      <!-- Page Header -->
+      <div class="mb-8">
+        <h1 class="text-4xl font-bold mb-2">
+          Your <span class="gradient-text">Profile</span>
+        </h1>
+        <p class="text-gray-400">Manage your account settings and preferences</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+
+        <!-- Profile Card -->
+        <div class="lg:col-span-1">
+          <div class="card-glass text-center sticky top-24">
+
+            <!-- Profile Picture -->
+            <div class="relative inline-block mb-6">
+              <div
+                class="w-32 h-32 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-5xl font-bold shadow-lg shadow-cyan-500/50 mx-auto">
+                <span th:text="${#strings.substring(logedinuser.name, 0, 2).toUpperCase()}">US</span>
+              </div>
+              <button
+                class="absolute bottom-0 right-0 w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-all duration-300 shadow-lg">
+                <i class="fa-solid fa-camera text-white"></i>
+              </button>
+            </div>
+
+            <!-- User Info -->
+            <h2 class="text-2xl font-bold mb-1" th:text="${logedinuser.name}">User Name</h2>
+            <p class="text-gray-400 text-sm mb-4" th:text="${logedinuser.email}">user@example.com</p>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-gray-800/50 rounded-lg">
+              <div>
+                <p class="text-2xl font-bold gradient-text">234</p>
+                <p class="text-xs text-gray-400">Contacts</p>
+              </div>
+              <div>
+                <p class="text-2xl font-bold text-purple-400">12</p>
+                <p class="text-xs text-gray-400">Groups</p>
+              </div>
+              <div>
+                <p class="text-2xl font-bold text-pink-400">45</p>
+                <p class="text-xs text-gray-400">Favorites</p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+              <button class="btn-primary w-full py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-pen"></i>
+                <span>Edit Profile</span>
+              </button>
+              <button class="btn-secondary w-full py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-key"></i>
+                <span>Change Password</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Profile Details -->
+        <div class="lg:col-span-2 space-y-6">
+
+          <!-- Personal Information -->
+          <div class="card-glass">
+            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-user text-cyan-400"></i>
+              Personal Information
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+              <div class="input-group">
+                <label class="input-label">
+                  <i class="fa-solid fa-user mr-2 text-cyan-400"></i>Full Name
+                </label>
+                <input type="text" class="input-field" th:value="${logedinuser.name}" readonly />
+              </div>
+
+              <div class="input-group">
+                <label class="input-label">
+                  <i class="fa-solid fa-envelope mr-2 text-cyan-400"></i>Email Address
+                </label>
+                <input type="email" class="input-field" th:value="${logedinuser.email}" readonly />
+              </div>
+
+              <div class="input-group">
+                <label class="input-label">
+                  <i class="fa-solid fa-phone mr-2 text-cyan-400"></i>Phone Number
+                </label>
+                <input type="tel" class="input-field" th:value="${logedinuser.phoneNumber}" readonly />
+              </div>
+
+              <div class="input-group">
+                <label class="input-label">
+                  <i class="fa-solid fa-calendar mr-2 text-cyan-400"></i>Member Since
+                </label>
+                <input type="text" class="input-field" value="January 2024" readonly />
+              </div>
+
+            </div>
+
+            <div class="input-group mt-6">
+              <label class="input-label">
+                <i class="fa-solid fa-circle-info mr-2 text-cyan-400"></i>About
+              </label>
+              <textarea class="input-field resize-none" rows="4" th:text="${logedinuser.about}" readonly></textarea>
+            </div>
+
+          </div>
+
+          <!-- Account Settings -->
+          <div class="card-glass">
+            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-gear text-purple-400"></i>
+              Account Settings
+            </h3>
+
+            <div class="space-y-4">
+
+              <!-- Email Notifications -->
+              <div class="flex items-center justify-between p-4 bg-gray-800/50 rounded-lg">
+                <div>
+                  <p class="font-semibold">Email Notifications</p>
+                  <p class="text-sm text-gray-400">Receive email updates about your contacts</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" class="sr-only peer" checked>
+                  <div
+                    class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-cyan-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-600">
+                  </div>
+                </label>
+              </div>
+
+              <!-- Two-Factor Authentication -->
+              <div class="flex items-center justify-between p-4 bg-gray-800/50 rounded-lg">
+                <div>
+                  <p class="font-semibold">Two-Factor Authentication</p>
+                  <p class="text-sm text-gray-400">Add an extra layer of security</p>
+                </div>
+                <button
+                  class="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg font-semibold text-sm transition-all duration-300">
+                  Enable
+                </button>
+              </div>
+
+              <!-- Data Export -->
+              <div class="flex items-center justify-between p-4 bg-gray-800/50 rounded-lg">
+                <div>
+                  <p class="font-semibold">Export Data</p>
+                  <p class="text-sm text-gray-400">Download all your contacts and data</p>
+                </div>
+                <button
+                  class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg font-semibold text-sm transition-all duration-300">
+                  <i class="fa-solid fa-download mr-1"></i>
+                  Export
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="card-glass border-l-4 border-red-500">
+            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2 text-red-400">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              Danger Zone
+            </h3>
+
+            <div class="space-y-4">
+
+              <div class="flex items-center justify-between p-4 bg-red-600/10 rounded-lg border border-red-600/30">
+                <div>
+                  <p class="font-semibold text-red-400">Delete Account</p>
+                  <p class="text-sm text-gray-400">Permanently delete your account and all data</p>
+                </div>
+                <button
+                  class="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg font-semibold text-sm transition-all duration-300">
+                  Delete
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    console.log("profile page loaded");
+  </script>
+
+</body>
+
+</html>
